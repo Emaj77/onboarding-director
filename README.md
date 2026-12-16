@@ -48,20 +48,7 @@ git clone https://github.com/Emaj77/onboarding-director.git ~/.codex/skills/onbo
 2. **画出交接。** 先定三个画面，再画两个半程。手指停住时，用户仍然能找到那句摘录、那颗芽。
 3. **给出可体验的结果。** 让最后一次点击打开原文、播放示例，或进入产品真正支持的下一步。
 
-## 本地验证
-
-直接用浏览器打开 [折页源码](assets/preview.html) 或 [听芽源码](assets/tingya.html) 对应的本地文件即可体验。两个示例都使用内联 SVG。听芽播放固定的四音示例，不访问麦克风。
-
-可选的自动检查需要 Python 和 Playwright。安装后在仓库根目录运行以下命令。
-
-```sh
-python3 -m pip install playwright
-python3 -m playwright install chromium webkit
-python3 scripts/verify_preview.py assets/preview.html --out frames/reading
-python3 scripts/verify_preview.py assets/tingya.html --engine webkit --out frames/music
-```
-
-脚本检查拖动、停顿、反向、连续点击、跳过、重看、减少动画与小屏大字，并保存定帧和过渡截图。接入原生工程后，还要在目标设备上检验手势、安全区与实际导航。
+> 如果你喜欢这两段手绘动画，或用 Onboarding Director 做出了自己的新手引导，欢迎给这个仓库点个 **⭐ Star**。谢谢你的支持！
 
 ## License
 
