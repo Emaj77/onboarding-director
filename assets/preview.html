@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>折页 · 新手引导</title>
+<style>
+:root{--paper:#fbf9f2;--ink:#272820;--muted:#68665b;--accent:#c8492b;--light:#e9e3d6;--serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",serif}
+*{box-sizing:border-box}
+body{margin:0;background:#edeae1;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;display:grid;place-items:center;min-height:100vh;min-height:100dvh}
+button{font:inherit;cursor:pointer;background:none;border:0;color:inherit;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+main{width:min(100%,460px);height:100vh;height:100dvh;background:var(--paper);padding:max(9px,env(safe-area-inset-top)) 0 max(22px,env(safe-area-inset-bottom));padding-inline:env(safe-area-inset-left) env(safe-area-inset-right);position:relative;display:flex;flex-direction:column;overflow:hidden}
+header{padding:0 22px 0 28px;display:flex;align-items:center;justify-content:space-between;flex:none}
+.brand{display:flex;align-items:center;gap:7px;font:700 1.24rem/1.4 var(--serif);letter-spacing:.09em}
+#skip{font-size:.9375rem;min-width:56px;min-height:48px;color:var(--muted)}
+#stage{display:flex;flex:1;min-height:0;overflow:auto;touch-action:pan-y pinch-zoom;overscroll-behavior:contain;cursor:grab;user-select:none;-webkit-user-select:none;scrollbar-width:none}
+#stage:active{cursor:grabbing}
+.scene{width:100%;min-width:0;margin:auto;padding:14px 16px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none}
+#art{width:min(88%,332px);height:auto;display:block;overflow:visible;--w:2.7;flex:none}
+.ink{stroke:var(--ink);stroke-width:var(--w);stroke-linecap:round;stroke-linejoin:round;fill:none}
+.paper{fill:var(--paper)}.black{fill:var(--ink)}.accent{fill:var(--accent)}
+.thin{stroke-width:1.7}.red{stroke:var(--accent)}
+#titles{display:grid;overflow:clip;place-items:start center;margin-top:clamp(28px,5vh,50px);width:100%}
+.copy{grid-area:1/1;width:100%;min-width:0;overflow-wrap:anywhere}
+h1{font-family:var(--serif);font-size:2rem;line-height:1.37;letter-spacing:.01em;margin:0;font-weight:700;text-wrap:balance}
+p{line-height:1.65;color:var(--muted);margin:12px auto 0;text-wrap:balance}
+footer{padding:0 28px;flex:none;display:grid;gap:14px}
+#dots{height:48px;display:flex;align-items:center;justify-content:center}
+.dot{display:grid;place-items:center;width:48px;height:48px}
+.dot:after{content:"";display:block;border-radius:6px;width:var(--dot-width,6px);height:6px;background:#d1cdbf}
+.dot[aria-current=step]:after{background:var(--accent)}
+.primary{border-radius:18px;background:var(--ink);color:var(--paper);min-height:56px;width:100%;padding:13px 12px;font-size:1.0625rem;font-weight:600;line-height:1.4}
+.primary:active{background:#47473e}
+#destination{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 28px}
+article{flex:1;min-height:0;overflow:auto;padding:12vh 6px 16px;font-family:var(--serif)}
+article h1{font-size:1.85rem}
+article p{text-align:justify;line-height:2.1;color:var(--ink);font-size:1.14rem;margin:20px 0 0}
+.folio{color:var(--accent);display:block;margin-bottom:1rem;font-size:1.1rem}
+mark{color:inherit;background:transparent;border-bottom:2px solid var(--accent)}
+@media(min-width:550px) and (min-height:625px){main{height:min(94dvh,850px);width:min(92vw,425px);border-radius:30px;box-shadow:0 18px 75px #39371e10,0 0 0 1px #302a140b;padding:18px 0 32px}}
+@media(max-height:700px),(max-width:345px){#art{width:min(79%,clamp(132px,calc(354px - 6.5rem),238px))}#titles{margin-top:21px}h1{font-size:1.73rem}footer{gap:4px;padding:0 22px}.scene{padding-top:9px;padding-bottom:10px}main{padding-bottom:max(14px,env(safe-area-inset-bottom))}p{margin-top:8px}}
+@media(max-height:460px){#art{width:min(55%,165px)}#titles{margin-top:4px}article{padding-top:10px}footer{display:flex;align-items:center;gap:10px;padding:0 10px}.primary{min-height:48px}}
+@media(max-height:360px) and (orientation:landscape){.scene{flex-direction:row;gap:12px}#art{width:min(32%,155px)}#titles{margin:0;flex:1}}
+</style>
+</head>
+<body>
+<main id="app">
+  <header>
+    <div class="brand">
+      <svg width="26" height="28" viewBox="0 0 28 30" aria-hidden="true">
+        <path d="M4 5 23 2 25 23 5 27Z" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M6 4.6 18 3 8 16Z" fill="var(--ink)"/><path d="m13 11 7-1.2 1 18-4-3-3 3Z" fill="var(--accent)"/>
+      </svg>折页
+    </div>
+    <button id="skip" type="button">跳过</button>
+  </header>
+  <section id="stage" aria-label="新手引导" data-progress="0">
+    <div class="scene">
+      <svg id="art" viewBox="0 0 340 258" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <g class="ink">
+          <g id="book">
+            <path class="black" d="M29 93 Q88 65 169 98 Q232 60 304 72 L321 203 Q242 199 185 228 Q176 238 164 230 Q108 215 24 233Z"/>
+            <path class="paper" d="M28 86 Q96 64 167 98 Q226 65 302 63 Q306 123 317 194 Q245 188 179 223 Q110 200 28 221Z"/>
+            <path class="thin" d="M33 225 Q103 204 164 224 M175 226 Q221 200 305 197 M41 214 Q123 200 159 218 M47 198 36 211 M294 185 307 195"/>
+            <path class="paper" d="M35 81 Q104 49 165 91 Q226 53 292 55 Q293 98 308 186 Q244 177 177 216 Q111 190 37 212 Q41 127 35 81Z"/>
+            <path d="M165 91 Q164 146 177 216"/>
+            <path class="thin" d="M156 96 Q154 139 168 202 M174 94 Q175 124 180 148 M170 201 166 188 M43 88 Q51 164 44 201 M299 180 Q285 111 287 62"/>
+            <g stroke-width="2.45">
+              <path d="M60 103Q83 95 100 101 M58 116 Q85 106 127 117 M62 127 Q104 119 141 135 M60 141Q96 131 142 147 M60 154 Q84 146 117 155 M61 176Q99 165 145 181 M63 188Q84 182 105 186"/>
+              <path d="M189 106 Q222 87 263 88 M191 118 Q209 109 225 106 M194 159Q239 134 272 140 M196 173 Q225 155 244 155"/>
+            </g>
+            <path d="M56 86 Q65 82 73 83" stroke-width="4.1"/>
+            <path class="thin" d="M86 76 84 83 M91 75 89 83 M96 76 95 83 M99 78 99 83 M279 86 284 101 M276 88 280 99"/>
+            <path class="thin" d="M18 236Q41 228 81 229 M53 238 Q72 234 87 235 M266 211 Q301 207 328 211"/>
+          </g>
+          <g id="cards">
+            <path class="paper" d="M82 52 Q171 55 287 86 L266 224 Q161 199 60 192Z"/>
+            <path class="black" d="M55 70 Q166 58 274 66 Q276 146 281 212 L58 219Z"/>
+            <path class="paper" d="M50 69 Q153 51 268 44 L287 194 Q197 199 65 214Z"/>
+            <path d="M57 72 72 207 M263 50 281 185" class="thin"/>
+            <path class="accent" d="M217 48 244 46 248 100 234 89 222 103Z"/>
+            <path transform="translate(83 100)" class="black" d="M0 1Q-4-18 11-23L12-18Q4-14 6-9L12-8 11 0Z M18 0Q15-18 28-24L30-20Q22-16 23-11L30-10 30-2Z"/>
+            <path d="M92 161 Q168 145 231 147 M94 174 Q144 163 191 163" stroke-width="3.3"/>
+            <path d="M180 216 Q233 208 248 210 M41 225 Q82 218 92 221 M43 115 Q28 91 33 80 M39 87 47 102" class="thin"/>
+          </g>
+          <g id="ribbon">
+            <path class="accent" d="M232 73 Q239 63 238 38 L256 35 Q257 57 249 69 L244 61Z"/>
+            <path class="red" d="M226 31 213 13 M246 24 248 9 M264 29 276 17" stroke-width="3.1"/>
+          </g>
+          <g id="traces" class="thin">
+            <path d="M-53 -12 Q-23 -12 -3 17 M-28 -13 Q-17 -10 -13 -6"/>
+          </g>
+          <g id="quote">
+            <path d="M0 0 Q13 -2 21 0 M29 -1 Q40 -3 47 -1 M54 -1 Q67 1 77 -1" stroke-width="3.25"/>
+            <path id="underline" d="M-3 7 Q12 4 37 7 T80 6" class="red" stroke-width="4.3"/>
+          </g>
+          <g id="folio">
+            <path class="red thin" d="M-17 -2 C-11 -16 19 -17 17 -2 C15 13 -12 14 -16 4 Q-20 -4 -8 -10"/>
+            <text stroke="none" fill="var(--ink)" font-family="Georgia,serif" font-size="16" x="0" y="5" text-anchor="middle" font-style="italic">42</text>
+          </g>
+          <g id="pen">
+            <path class="paper" d="M0 0 19 -12 24 2 2 1Z"/>
+            <path class="black thin" d="M0 0 8 -5 10 0Z"/>
+            <path class="accent" d="M18 -11 Q77 -31 128 -47 L134 -32 Q77 -13 24 3 L17 1 18-5 15-7Z"/>
+            <path class="black" d="M124 -46 Q139 -55 141 -41 Q141 -35 130 -31Z"/>
+            <path class="thin" d="M25 -5 Q63 -18 109 -33 M116 -41 121 -28 M112 -40 117 -27"/>
+            <path stroke="var(--paper)" stroke-width="1.9" d="M29 -11 94 -32 M102 -34 108 -36"/>
+          </g>
+          <g id="accentLines" class="red">
+            <path d="M64 46 57 26 M75 41 78 24 M52 55 35 45"/>
+          </g>
+        </g>
+      </svg>
+      <div id="titles" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </section>
+  <footer id="navigation">
+    <div id="dots" role="group" aria-label="选择页面"></div>
+    <button class="primary" id="next" type="button"></button>
+  </footer>
+  <section id="destination" hidden>
+    <article tabindex="-1">
+      <span class="folio">第 42 页</span>
+      <h1>风过窗边</h1>
+      <p>午后的光照进来，落在桌上。我把书摊开，起身去泡一杯茶。</p>
+      <p><mark>木窗推开，风先翻了一页。</mark></p>
+      <p>再坐下来时，那行字刚好停在我手边。</p>
+    </article>
+    <button class="primary" type="button" id="replay">重看引导</button>
+  </section>
+</main>
+<script>
+'use strict';
+// 每项依次为标题、可省略的补充和按钮文字。
+const story = [
+  ['划下喜欢的句子','「木窗推开，风先翻了一页。」','收藏这句'],
+  ['连页码一起收藏','','点开摘录'],
+  ['回到原文那一行','第 42 页，刚好读到这里','读这一页']
+];
+const $=id=>document.getElementById(id);
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const mix=(a,b,t)=>a+(b-a)*t;
+function beat(p,a,b){const t=clamp((p-a)/(b-a));return t*t*(3-2*t)}
+function layer(id,transform,opacity=1){
+  const e=$(id);
+  e.setAttribute('transform',transform);
+  e.setAttribute('opacity',clamp(opacity));
+}
+// 插画的所有变化由同一份进度计算。替换 #art 时一起替换这个函数。
+function paintStory(p){
+  const out=beat(p,.08,.60), back=beat(p,1.28,1.90), travel=beat(p,.09,.75)-beat(p,1.13,1.9);
+  const leave=beat(p,.10,.39), enter=beat(p,1.38,1.82);
+  const turn=Math.sin(travel*Math.PI), end=beat(p,1.68,2);
+  const bx=-55*out+55*back, by=58*out-58*back;
+  layer('book','translate('+bx+' '+by+')',1-leave+enter);
+  const card=beat(p,.37,.78)-beat(p,1.10,1.40);
+  layer('cards','translate('+(1-card)*55+' '+(1-card)*58+') rotate('+((1-card)*7)+' 166 140)',card);
+  const x=mix(193,96,travel)-(p<1?23:7)*turn,y=mix(135,132,travel)-turn*(p<1?29:2);
+  const angle=mix(-13,-6,travel)+turn*(p<1?6:14), size=1+.79*travel;
+  const trail=beat(p,.23,.38)-beat(p,.53,.69)+beat(p,1.20,1.38)-beat(p,1.57,1.73);
+  const path=p<1?'translate('+(x+77*size+65)+' '+(y+2)+')':'translate('+(x-64)+' '+(y-6)+') scale(-1 1)';
+  layer('traces',path,trail);
+  layer('quote','translate('+x+' '+y+') rotate('+angle+') scale('+size+')');
+  const carry=beat(p,.15,.80)-beat(p,1.08,1.85);
+  const swing=Math.sin(carry*Math.PI);
+  layer('folio','translate('+(mix(255,242,carry)+swing*(p<1?-38:24))+' '+(mix(169,166,carry)-swing*(p<1?29:8))+') rotate('+mix(-8,3,carry)+') scale('+(1+.23*swing)+')');
+  $('folio').querySelector('path').setAttribute('opacity',clamp(beat(p,.55,.92)-beat(p,1.05,1.38)+end));
+  $('underline').setAttribute('d','M-3 7 Q12 '+(4-6*turn)+' 37 7 T80 6');
+  const lift=beat(p,.015,.31);
+  layer('pen','translate('+(270+20*lift)+' '+(124-64*lift)+') rotate('+(-46-12*lift)+')',1-lift);
+  layer('ribbon','translate(0 '+(1-end)*20+')',end);
+  layer('accentLines','translate(0 '+(1-card)*10+')',beat(p,.78,.99)-beat(p,1,1.16));
+}
+// 以下为预览交互逻辑，换故事时可保留。
+const stage=$('stage'), reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+const pages=story.map(([title,body],i)=>{
+  const el=document.createElement('div');el.className='copy';
+  const h=document.createElement('h1');h.textContent=title;el.append(h);
+  if(body){const p=document.createElement('p');p.textContent=body;el.append(p)}
+  $('titles').append(el);
+  const dot=document.createElement('button');dot.className='dot';dot.type='button';
+  dot.setAttribute('aria-label','第 '+(i+1)+' 页，共 '+story.length+' 页，'+title);
+  dot.onclick=()=>go(i);$('dots').append(dot);
+  return {el,dot};
+});
+let pos=0,index=-1,frame=0,drag=null;
+const last=story.length-1;
+function render(value){
+  pos=clamp(value,0,last);
+  const i=Math.round(pos),p=reduced.matches?i:pos;
+  stage.dataset.progress=String(p);
+  paintStory(p);
+  if(index!==i){
+    index=i;
+    pages.forEach(({el,dot},n)=>{
+      el.setAttribute('aria-hidden',String(n!==i));
+      if(i===n)dot.setAttribute('aria-current','step');else dot.removeAttribute('aria-current');
+    });
+    $('next').textContent=story[i][2];
+  }
+  pages.forEach(({el,dot},n)=>{
+    dot.style.setProperty('--dot-width',(6+14*clamp(1-Math.abs(n-p)))+'px');
+    el.style.opacity=n===i?1-beat(Math.abs(i-p),.24,.50):0;
+    el.style.transform=n===i?'translateX('+((n-p)*24)+'px)':'none';
+  });
+}
+function stop(){if(frame)cancelAnimationFrame(frame);frame=0}
+function go(page,snap=false){
+  if(stage.hidden||drag||frame)return;
+  const target=clamp(page,0,last),from=pos,distance=Math.abs(from-target);
+  stage.scrollTop=0;
+  if(distance<.001||reduced.matches){render(target);return}
+  const duration=snap?clamp(distance*650,165,460):Math.min(1800,1020*distance);
+  const start=performance.now();
+  function step(time){
+    const t=clamp((time-start)/duration);
+    render(mix(from,target,snap?1-Math.pow(1-t,3):t));
+    frame=t<1?requestAnimationFrame(step):0;
+  }
+  frame=requestAnimationFrame(step);
+}
+function leave(){
+  stop();drag=null;$('skip').hidden=stage.hidden=$('navigation').hidden=true;
+  $('destination').hidden=false;const a=$('destination').querySelector('article');a.scrollTop=0;a.focus();
+}
+$('replay').onclick=()=>{
+  $('destination').hidden=true;$('skip').hidden=stage.hidden=$('navigation').hidden=false;
+  stage.scrollTop=0;render(0);$('next').focus({preventScroll:true});
+};
+$('skip').onclick=leave;
+$('next').onclick=e=>{
+  if(frame||drag||e.detail>1)return;
+  if(index===last)leave();else go(index+1);
+};
+stage.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0||drag)return;
+  stop();stage.setPointerCapture(e.pointerId);
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,from:pos,w:stage.clientWidth,axis:''};
+});
+stage.addEventListener('pointermove',e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!drag.axis&&Math.max(Math.abs(dx),Math.abs(dy))>4)drag.axis=Math.abs(dx)>Math.abs(dy)?'x':'y';
+  if(drag.axis==='x')render(drag.from-dx/drag.w);
+});
+function release(e){
+  if(!drag||drag.id!==e.pointerId)return;
+  const d=drag;drag=null;let target=Math.round(pos);
+  if(e.type==='pointerup'&&d.axis==='x'&&Number.isInteger(d.from)&&Math.abs(pos-d.from)>.23)target=d.from+Math.sign(pos-d.from);
+  go(target,true);
+}
+['pointerup','pointercancel','lostpointercapture'].forEach(name=>stage.addEventListener(name,release));
+window.addEventListener('keydown',e=>{
+  if(stage.hidden||e.altKey||e.metaKey||e.ctrlKey)return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(index+(e.key==='ArrowRight'?1:-1))}
+  if(e.key==='Escape')leave();
+});
+reduced.addEventListener('change',()=>{stop();drag=null;render(index)});
+render(0);
+</script>
+</body>
+</html>

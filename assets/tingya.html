@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>听芽 · 哼唱记谱</title>
+<style>
+:root{--paper:#fbf9f1;--ink:#19342c;--muted:#52675c;--accent:#058062;--light:#cce8d6;--serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",serif}
+*{box-sizing:border-box}
+body{margin:0;background:#e4ede6;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;display:grid;place-items:center;min-height:100vh;min-height:100dvh}
+button{font:inherit;cursor:pointer;background:none;border:0;color:inherit;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+main{width:min(100%,460px);height:100vh;height:100dvh;background:var(--paper);padding:max(9px,env(safe-area-inset-top)) 0 max(22px,env(safe-area-inset-bottom));position:relative;display:flex;flex-direction:column;overflow:hidden}
+header{padding:0 22px 0 28px;display:flex;align-items:center;justify-content:space-between;flex:none}
+.brand{display:flex;align-items:center;gap:7px;font:700 1.24rem/1.4 var(--serif);letter-spacing:.09em}
+#skip{font-size:.9375rem;min-width:56px;min-height:48px;color:var(--muted)}
+#stage{display:flex;flex:1;min-height:0;overflow:auto;touch-action:pan-y pinch-zoom;overscroll-behavior:contain;cursor:grab;user-select:none;-webkit-user-select:none;scrollbar-width:none}
+#stage:active{cursor:grabbing}
+.scene{width:100%;min-width:0;margin:auto;padding:14px 16px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none}
+#art{width:min(100%,360px);height:auto;display:block;overflow:visible;--w:2.7;flex:none}
+.ink{stroke:var(--ink);stroke-width:var(--w);stroke-linecap:round;stroke-linejoin:round;fill:none}
+.paper{fill:var(--paper)}.black{fill:var(--ink)}.accent{fill:var(--accent)}
+.thin{stroke-width:1.7}.green{stroke:var(--accent)}.wash{fill:var(--light)}.white{fill:#fffef8}
+#titles{display:grid;overflow:clip;place-items:start center;margin-top:clamp(28px,5vh,50px);width:100%}
+.copy{grid-area:1/1;width:100%;min-width:0;overflow-wrap:anywhere}
+h1{font-family:var(--serif);font-size:2rem;line-height:1.37;letter-spacing:.01em;margin:0;font-weight:700;text-wrap:balance}
+p{line-height:1.65;color:var(--muted);margin:12px auto 0;text-wrap:balance}
+footer{padding:0 28px;flex:none;display:grid;gap:14px}
+#dots{height:48px;display:flex;align-items:center;justify-content:center}
+.dot{display:grid;place-items:center;width:48px;height:48px}
+.dot:after{content:"";display:block;border-radius:6px;width:var(--dot-width,6px);height:6px;background:#d1cdbf}
+.dot[aria-current=step]:after{background:var(--accent)}
+.primary{border-radius:18px;background:var(--ink);color:#fffef7;min-height:56px;width:100%;padding:13px 12px;font-size:1.0625rem;font-weight:600;line-height:1.4}
+.primary:active{background:#285244}
+#destination{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 28px}
+article{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:10px 0}
+article h1{font-size:1.8rem;margin-top:auto}
+#scorecard{width:100%;max-width:340px;margin:15px auto}
+#play{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;color:var(--accent);font-size:1.0625rem;font-weight:600;padding:4px 12px;margin-bottom:auto}
+#play svg{width:22px;flex:none}
+#replay{font-size:1rem}
+#titles{padding:0 4px}
+#art{--w:2.45}
+@media(min-width:550px) and (min-height:625px){main{height:min(94dvh,850px);width:min(92vw,425px);border-radius:30px;box-shadow:0 18px 75px #39371e10,0 0 0 1px #302a140b;padding:18px 0 32px}}
+@media(max-height:700px),(max-width:345px){#art{width:min(98%,max(144px,calc(391px - 6.5rem)))}#titles{margin-top:21px}h1{font-size:1.73rem}footer{gap:4px;padding:0 22px}.scene{padding-top:9px;padding-bottom:10px}main{padding-bottom:max(14px,env(safe-area-inset-bottom))}p{margin-top:8px}}
+@media(max-height:460px){#art{width:min(58%,175px)}#titles{margin-top:4px}article{padding-top:10px}footer{display:flex;align-items:center;gap:10px;padding:0 10px}.primary{min-height:48px}}
+@media(max-height:360px) and (orientation:landscape){.scene{flex-direction:row;gap:12px}#art{width:min(32%,155px)}#titles{margin:0;flex:1}}
+main{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+</style>
+</head>
+<body>
+<main id="app">
+  <header>
+    <div class="brand">
+      <svg width="29" height="32" viewBox="0 0 29 32" aria-hidden="true">
+        <path fill="var(--accent)" d="M14 14Q4 14 2 3Q14 3 14 14M15 14Q14 3 28 2Q27 13 15 14"/>
+        <path d="M15 12Q15 19 16 25C15 30 5 32 4 27C3 22 10 20 14 21L13 12Z" fill="var(--ink)"/>
+      </svg>听芽
+    </div>
+    <button id="skip" type="button">跳过</button>
+  </header>
+  <section id="stage" aria-label="新手引导" data-progress="0">
+    <div class="scene">
+      <svg id="art" viewBox="0 0 320 250" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <g class="ink">
+          <g id="singer">
+            <path class="thin" d="M8 219Q83 215 176 219M22 225L83 224M133 224L154 224"/>
+            <path class="black" d="M42 171Q6 157 21 115Q7 98 28 75Q27 51 60 45Q92 20 119 44Q134 49 132 65Q129 79 101 82L76 158Z"/>
+            <path class="paper" d="M112 57Q124 68 122 90Q122 95 136 100Q139 104 129 108L130 115Q134 117 128 122Q125 144 111 145L91 145Q89 156 91 168Q84 187 51 163L59 139L61 94Z"/>
+            <path d="M110 79Q105 74 98 79M99 89Q104 96 113 88M129 114Q123 111 121 117Q122 120 129 118" />
+            <path class="thin" d="M95 101L92 107M101 101L98 108M107 102L104 108M92 145L83 142"/>
+            <path class="black" d="M116 51Q109 79 77 80L81 71Q76 85 62 88L70 131Q50 160 35 141L32 89L53 49Z"/>
+            <path class="thin" stroke="var(--paper)" d="M80 63Q91 60 99 52M35 82Q33 100 39 107M22 119Q18 140 32 149M91 69L97 65M25 109L28 114"/>
+            <path class="wash" d="M54 107Q38 6 109 32Q121 36 121 47L114 44Q64 21 65 103Z"/>
+            <path class="thin" d="M55 80Q54 46 74 35"/>
+            <path class="accent" d="M75 110C83 149 41 149 35 118C30 83 69 75 75 110Z"/>
+            <path class="wash" d="M64 109C71 138 36 145 33 113C30 87 59 81 64 109Z"/>
+            <path class="green thin" d="M57 105C47 92 33 109 43 122Q49 129 56 123"/>
+            <path class="black thin" d="M50 105L52 117Q48 122 46 118Q45 115 50 115L49 106L55 105L56 109L51 110Z"/>
+            <path class="wash" d="M12 218Q14 180 50 166L55 154Q73 166 94 157L99 171Q134 184 147 218Q91 215 12 218Z"/>
+            <path d="M50 166Q69 179 99 171M110 195Q116 202 119 216M30 216L35 205"/>
+            <path class="thin" d="M56 158L53 166M62 160L59 169M69 164L67 171M77 164L76 172M84 165L84 172M90 163L92 172M21 192L15 209"/>
+            <path d="M51 138C51 182 145 158 139 217"/>
+            <path d="M14 59L6 48M22 51L21 36M31 46L38 32" class="thin"/>
+          </g>
+          <g id="song" class="green">
+            <path id="air" d="M140 115C164 119 178 110 197 82C228 37 241 40 280 68Q295 78 305 64"/>
+            <path class="thin" d="M156 125Q175 126 189 110M221 44Q236 32 258 41M294 85Q303 85 308 79"/>
+          </g>
+          <g id="soundBack">
+            <path class="wash" d="M23 151Q30 134 40 121L278 122L296 149Z"/>
+          </g>
+          <g id="sheet">
+            <g id="paperwork">
+              <path class="black" d="M35 55Q141 49 283 53L287 201Q198 198 37 207Z"/>
+              <path class="white" d="M31 49Q143 53 284 47Q280 130 286 193Q159 194 33 201Q36 120 31 49Z"/>
+              <path class="thin" d="M38 55Q41 74 40 98M278 65Q276 92 277 116M44 194Q93 191 149 191M252 188L278 187"/>
+              <g class="thin">
+                <path d="M47 85Q131 86 268 85M47 101Q138 100 268 101M47 117Q163 118 268 117M47 133Q132 131 268 133M47 149Q130 150 268 149"/>
+                <path d="M47 85L47 149M261 85L261 149"/>
+              </g>
+              <path stroke-width="4.6" d="M267 85L267 149"/>
+              <path stroke-width="3.4" d="M77 135C61 132 66 111 81 116C98 122 88 149 71 145C54 141 49 123 66 109C84 94 84 79 76 67C63 77 68 102 74 121L84 157C88 174 66 178 65 164"/>
+              <path class="black" d="M65 161C75 155 76 169 68 168C63 169 61 164 65 161Z"/>
+              <path class="black thin" d="M54 126Q54 116 65 105Q70 100 76 93Q74 101 66 110Q59 117 54 126M75 66Q85 73 80 88Q79 78 71 77Z"/>
+              <path class="thin" d="M253 174L261 168M256 179L269 168M264 179L270 174"/>
+            </g>
+          </g>
+          <g id="paperShade">
+            <path class="thin" d="M23 212Q86 211 133 210M233 206L298 206"/>
+            <path class="green" d="M289 31L300 20M295 45L310 41M275 28L276 16"/>
+          </g>
+          <g id="tones"></g>
+          <g id="speaker">
+            <path class="thin" d="M5 224Q111 222 302 224M35 229L94 228"/>
+            <path class="black" d="M42 210L71 210L68 223L45 223ZM235 210L266 211L262 222L237 222Z"/>
+            <path class="white" d="M22 147Q23 140 34 139Q135 141 284 137Q296 137 296 149L295 205Q293 216 282 215Q175 214 36 217Q21 217 23 204Z"/>
+            <path class="thin" d="M31 207Q119 210 238 207M31 151L32 178M288 145L288 172"/>
+            <path stroke-width="4" d="M50 168L50 187M60 159L60 195M70 156L70 199M80 157L80 197M90 162L90 193M100 169L100 184"/>
+            <path class="black" d="M130 173Q132 168 136 173Q137 179 132 178Q129 178 130 173Z"/>
+            <path class="thin" d="M143 175Q158 174 168 175M143 181L154 181"/>
+            <path class="black" d="M195 177C195 142 250 143 249 178C245 213 196 213 195 177Z"/>
+            <g id="key">
+              <path class="accent" d="M193 171C194 138 246 141 245 173C245 205 192 206 193 171Z"/>
+              <path fill="var(--paper)" stroke="var(--paper)" d="M214 161L230 172L214 182Z"/>
+            </g>
+          </g>
+          <g id="tap">
+            <path class="paper" d="M259 239Q236 228 228 216Q224 211 224 205Q224 201 231 201L240 207L222 188Q214 177 224 175Q229 174 235 181L250 195Q251 186 261 192Q265 185 274 192Q284 189 291 200L304 221"/>
+            <path d="M250 195L257 202M261 192L269 200M274 192L281 197"/>
+            <path class="thin" d="M223 181Q228 176 235 186L230 190Z M239 207L244 211M257 233L269 239M293 218L301 229"/>
+          </g>
+          <g id="sound" class="green">
+            <path d="M16 162Q7 177 16 191M8 153Q-4 176 6 198M303 157Q310 169 304 182M311 149Q321 168 312 187"/>
+          </g>
+        </g>
+      </svg>
+      <div id="titles" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </section>
+  <footer id="navigation">
+    <div id="dots" role="group" aria-label="选择页面"></div>
+    <button class="primary" id="next" type="button"></button>
+  </footer>
+  <section id="destination" hidden>
+    <article tabindex="-1">
+      <h1>示例旋律</h1>
+      <svg id="scorecard" viewBox="14 25 292 200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <g class="ink" style="--w:2.45"><use href="#paperwork"/><g id="record"></g></g>
+      </svg>
+      <button type="button" id="play">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3Q5 1 7 2L21 11Q23 12 21 13L7 22Q5 23 5 21Z"/></svg>
+        <span aria-live="polite" id="playLabel">播放示例</span>
+      </button>
+    </article>
+    <button class="primary" type="button" id="replay">重看引导</button>
+  </section>
+</main>
+<script>
+'use strict';
+// 每项依次为标题、可省略的补充和按钮文字。
+const story = [
+  ['把旋律哼出来','','看看乐谱'],
+  ['听芽为你记成谱','','试试回听'],
+  ['点一下，听回来','','播放这段旋律']
+];
+const $=id=>document.getElementById(id);
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const mix=(a,b,t)=>a+(b-a)*t;
+function beat(p,a,b){const t=clamp((p-a)/(b-a));return t*t*(3-2*t)}
+function layer(id,transform,opacity=1){
+  const e=$(id);
+  e.setAttribute('transform',transform);
+  e.setAttribute('opacity',clamp(opacity));
+}
+// 插画的所有变化由同一份进度计算。替换 #art 时一起替换这个函数。
+const melody=[
+  {x:153,y:114,staff:149,pitch:64},
+  {x:198,y:82,staff:133,pitch:67},
+  {x:242,y:50,staff:117,pitch:71},
+  {x:281,y:69,staff:125,pitch:69}
+];
+function makeNote(group,i){
+  const el=document.createElementNS('http://www.w3.org/2000/svg','g');
+  el.innerHTML='<path d="M8 -2Q7 -23 8 -43" stroke-width="3.3" pathLength="1" stroke-dasharray="1"/><path class="accent green" d="M-9 2C-7 -6 8 -11 9 -3C10 4 -4 11 -8 6Q-10 5 -9 2Z"/><path class="green thin" d="M7 -4Q10 -16 21 -15Q18 -5 7 -4M8 -5Q0 -11 -1 -18Q11 -17 8 -5Z" fill="var(--light)"/>';
+  $(group).append(el);
+  return el;
+}
+const notes=melody.map((n,i)=>makeNote('tones',i));
+melody.forEach((n,i)=>{
+  const copy=makeNote('record',i);
+  copy.lastChild.remove();
+  copy.setAttribute('transform','translate('+(106+45*i)+' '+n.staff+')');
+});
+function paintStory(p){
+  const depart=beat(p,.08,.55), enter=beat(p,.26,.81);
+  const drop=beat(p,1.07,1.80), crest=Math.sin(Math.PI*drop);
+  const dy=(1-enter)*79-drop*44-25*crest;
+  const reveal=beat(p,1.22,1.73), press=beat(p,1.84,1.97);
+  layer('singer','translate('+(-depart*107)+' '+(depart*43)+')',1-depart);
+  layer('song','translate(0 '+(-beat(p,0,.28)*18)+')',1-beat(p,0,.30));
+  layer('sheet','translate('+((1-enter)*24)+' '+dy+') rotate('+(6*(1-enter))+' 160 120)',enter);
+  layer('paperShade','translate(0 0)',beat(p,.74,.96)-beat(p,1.03,1.23));
+  melody.forEach((n,i)=>{
+    const note=notes[i],t=beat(p,.025*i,.76+.055*i);
+    const x=mix(n.x,106+45*i,t)+Math.sin(Math.PI*t)*12;
+    const y=mix(n.y,n.staff,t)-(p<1?Math.sin(Math.PI*t)*(26-i*4):0)-44*drop-25*crest;
+    const grow=beat(p,.54+.055*i,.80+.055*i);
+    note.setAttribute('transform','translate('+x+' '+y+') rotate('+((1-t)*(i%2?12:-14))+') scale('+(1.18-.18*t)+')');
+    note.firstChild.setAttribute('opacity',Math.min(1,grow*8));
+    note.firstChild.setAttribute('stroke-dashoffset',String(1-grow));
+    note.lastChild.setAttribute('transform','translate(7 -4) scale('+(1-grow)+') translate(-7 4)');
+    note.lastChild.setAttribute('opacity',1-grow);
+  });
+  ['soundBack','speaker'].forEach(id=>layer(id,'translate(0 '+(108*(1-reveal))+')',reveal));
+  layer('key','translate('+(press*2)+' '+(press*4)+')');
+  const hand=beat(p,1.51,1.89);
+  layer('tap','translate('+(69*(1-hand)+press*2)+' '+(63*(1-hand)+press*4)+')',hand);
+  layer('sound','translate(0 0)',press);
+}
+let audio=null,nodes=[],playing=false,sequence=0;
+function stopPlayback(){
+  sequence++;
+  nodes.forEach(node=>node.stop());
+  nodes=[];playing=false;
+  $('playLabel').textContent='播放示例';
+  $('play').querySelector('path').setAttribute('d','M5 3Q5 1 7 2L21 11Q23 12 21 13L7 22Q5 23 5 21Z');
+}
+async function play(){
+  if(playing){stopPlayback();return}
+  const run=++sequence;
+  playing=true;
+  try{
+    audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+    if(audio.state!=='running')await audio.resume();
+    if(run!==sequence)return;
+    $('playLabel').textContent='停止播放';
+    $('play').querySelector('path').setAttribute('d','M5 5H19V19H5Z');
+    const start=audio.currentTime+.03;
+    melody.forEach(({pitch},i)=>{
+      const at=start+i*.46,frequency=440*2**((pitch-69)/12);
+      [1,2].forEach((partial,j)=>{
+        const osc=audio.createOscillator(),gain=audio.createGain();
+        osc.frequency.value=frequency*partial;
+        gain.gain.setValueAtTime(0,at);
+        gain.gain.linearRampToValueAtTime(j?.038:.24,at+.025);
+        gain.gain.exponentialRampToValueAtTime(.0001,at+.69);
+        osc.connect(gain);gain.connect(audio.destination);
+        osc.start(at);osc.stop(at+.70);nodes.push(osc);
+      });
+    });
+    nodes[nodes.length-1].onended=()=>{if(run===sequence)stopPlayback()};
+  } catch(err){
+    stopPlayback();
+    $('playLabel').textContent='未能播放，点此重试';
+  }
+}
+$('play').onclick=play;
+window.addEventListener('pagehide',stopPlayback);
+const stage=$('stage'), reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+const pages=story.map(([title,body],i)=>{
+  const el=document.createElement('div');el.className='copy';
+  const h=document.createElement('h1');h.textContent=title;el.append(h);
+  if(body){const p=document.createElement('p');p.textContent=body;el.append(p)}
+  $('titles').append(el);
+  const dot=document.createElement('button');dot.className='dot';dot.type='button';
+  dot.setAttribute('aria-label','第 '+(i+1)+' 页，共 '+story.length+' 页，'+title);
+  dot.onclick=()=>go(i);$('dots').append(dot);
+  return {el,dot};
+});
+let pos=0,index=-1,frame=0,drag=null;
+const last=story.length-1;
+function render(value){
+  pos=clamp(value,0,last);
+  const i=Math.round(pos),p=reduced.matches?i:pos;
+  stage.dataset.progress=String(p);
+  paintStory(p);
+  if(index!==i){
+    index=i;
+    pages.forEach(({el,dot},n)=>{
+      el.setAttribute('aria-hidden',String(n!==i));
+      if(i===n)dot.setAttribute('aria-current','step');else dot.removeAttribute('aria-current');
+    });
+    $('next').textContent=story[i][2];
+  }
+  pages.forEach(({el,dot},n)=>{
+    dot.style.setProperty('--dot-width',(6+14*clamp(1-Math.abs(n-p)))+'px');
+    el.style.opacity=n===i?1-beat(Math.abs(i-p),.24,.50):0;
+    el.style.transform=n===i?'translateX('+((n-p)*24)+'px)':'none';
+  });
+}
+function stop(){if(frame)cancelAnimationFrame(frame);frame=0}
+function go(page,snap=false){
+  if(stage.hidden||drag||frame)return;
+  const target=clamp(page,0,last),from=pos,distance=Math.abs(from-target);
+  stage.scrollTop=0;
+  if(distance<.001||reduced.matches){render(target);return}
+  const duration=snap?clamp(distance*650,165,460):Math.min(1800,1020*distance);
+  const start=performance.now();
+  function step(time){
+    const t=clamp((time-start)/duration);
+    render(mix(from,target,snap?1-Math.pow(1-t,3):t));
+    frame=t<1?requestAnimationFrame(step):0;
+  }
+  frame=requestAnimationFrame(step);
+}
+function leave(){
+  stop();drag=null;$('skip').hidden=stage.hidden=$('navigation').hidden=true;
+  $('destination').hidden=false;const a=$('destination').querySelector('article');a.scrollTop=0;a.focus();
+}
+$('replay').onclick=()=>{
+  stopPlayback();
+  $('destination').hidden=true;$('skip').hidden=stage.hidden=$('navigation').hidden=false;
+  stage.scrollTop=0;render(0);$('next').focus({preventScroll:true});
+};
+$('skip').onclick=leave;
+$('next').onclick=e=>{
+  if(frame||drag||e.detail>1)return;
+  if(index===last){leave();play()}else go(index+1);
+};
+stage.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0||drag)return;
+  stop();stage.setPointerCapture(e.pointerId);
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,from:pos,w:stage.clientWidth,axis:''};
+});
+stage.addEventListener('pointermove',e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!drag.axis&&Math.max(Math.abs(dx),Math.abs(dy))>4)drag.axis=Math.abs(dx)>Math.abs(dy)?'x':'y';
+  if(drag.axis==='x')render(drag.from-dx/drag.w);
+});
+function release(e){
+  if(!drag||drag.id!==e.pointerId)return;
+  const d=drag;drag=null;let target=Math.round(pos);
+  if(e.type==='pointerup'&&d.axis==='x'&&Number.isInteger(d.from)&&Math.abs(pos-d.from)>.23)target=d.from+Math.sign(pos-d.from);
+  if(!d.axis&&e.type==='pointerup'&&d.from===last){
+    const key=$('key').getBoundingClientRect();
+    const distance=Math.hypot(e.clientX-(key.x+key.width/2),e.clientY-(key.y+key.height/2));
+    if(distance<=Math.max(24,key.width/2)){leave();play();return}
+  }
+  go(target,true);
+}
+['pointerup','pointercancel','lostpointercapture'].forEach(name=>stage.addEventListener(name,release));
+window.addEventListener('keydown',e=>{
+  if(stage.hidden||e.altKey||e.metaKey||e.ctrlKey)return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(index+(e.key==='ArrowRight'?1:-1))}
+  if(e.key==='Escape')leave();
+});
+reduced.addEventListener('change',()=>{stop();drag=null;render(index)});
+render(0);
+</script>
+</body>
+</html>
