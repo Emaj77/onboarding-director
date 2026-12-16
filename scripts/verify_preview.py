@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Exercise a local preview derived from assets/preview.html and save review frames."""
+"""Check a rendered onboarding preview and save frames for visual review."""
 
 import argparse
+import re
 from pathlib import Path
 
 
@@ -159,6 +160,11 @@ def main():
     )
     args = parser.parse_args()
     check(args.preview.is_file(), "Preview not found")
+    unresolved = re.findall(
+        r"\{\{(?:NAME|ACCENT|ART|STORY|MOTION|END)\}\}",
+        args.preview.read_text(encoding="utf-8"),
+    )
+    check(not unresolved, "Unfilled preview slots: " + ", ".join(sorted(set(unresolved))))
     if args.out:
         args.out.mkdir(parents=True, exist_ok=True)
     try:
